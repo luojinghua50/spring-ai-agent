@@ -1,0 +1,30 @@
+# 使用外部 MCP 服务器的配置示例
+# application-external-mcp.yml
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-agent
+
+# MCP 配置 - 使用外部服务器
+mcp:
+  client:
+    use-internal: false  # 关键：不使用内部 McpServer
+  weather:
+    enabled: true
+    server-url: http://localhost:3000  # 外部 Node.js MCP 服务器地址
+
+# 工具配置
+tool:
+  weather:
+    type: mcp  # 使用 MCP 协议
+    mcp-server-url: http://localhost:3000
+
+# 模型配置
+model:
+  claude:
+    api-key: ${CLAUDE_API_KEY}
+    base-url: ${CLAUDE_BASE_URL}
+    model: claude-opus-4-20250514

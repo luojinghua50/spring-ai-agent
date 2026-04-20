@@ -1,0 +1,16 @@
+{
+  "name": "mcp-weather-server",
+  "version": "1.0.0",
+  "description": "MCP Weather Server for Spring AI Agent",
+  "main": "mcp-weather-server.js",
+  "scripts": {
+    "start": "node mcp-weather-server.js",
+    "dev": "nodemon mcp-weather-server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-agent-test
+  ai:
+    openai:
+      api-key: sk-dummy-key-for-testing
+      base-url: https://api.openai.com
+
+# Agent配置
+agent:
+  default-model: claude
+  max-iterations: 5
+
+# MCP配置
+mcp:
+  client:
+    use-internal: true  # 测试时使用内部McpServer
+  weather:
+    enabled: false  # 测试时使用模拟数据
+    server-url: http://localhost:3000
+
+# 模型配置
+model:
+  claude:
+    api-key: VZA2UFS3-22UA-HZN4-E8F3-PBSR62V17B46
+    base-url: https://yunyi.rdzhvip.com/claude
+    model: claude-opus-4-20250514
+  qwen:
+    api-key:
+    model: qwen-max
+  doubao:
+    api-key:
+    model: doubao-pro-32k
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.agent: DEBUG
+    org.springframework.web.reactive.function.client: DEBUG
+    reactor.netty.http.client: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

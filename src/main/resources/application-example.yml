@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-agent
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:your-openai-api-key-here}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+
+# Agent配置
+agent:
+  default-model: openai
+  max-iterations: 5
+
+# 模型配置
+models:
+  # Claude配置
+  claude:
+    api-key: ${CLAUDE_API_KEY:your-claude-api-key-here}
+
+  # Claude Code配置（支持动态配置）
+  claude-code:
+    api-key: ${CLAUDE_CODE_API_KEY:your-claude-code-api-key-here}
+    base-url: ${CLAUDE_CODE_BASE_URL:https://api.anthropic.com/v1}
+    model: ${CLAUDE_CODE_MODEL:claude-opus-4-6}
+    max-tokens: ${CLAUDE_CODE_MAX_TOKENS:4096}
+
+  # 千问配置
+  qwen:
+    api-key: ${QWEN_API_KEY:your-qwen-api-key-here}
+
+  # 豆包配置
+  doubao:
+    api-key: ${DOUBAO_API_KEY:your-doubao-api-key-here}
+    endpoint: ${DOUBAO_ENDPOINT:https://ark.cn-beijing.volces.com/api/v3}
+
+# 日志配置
+logging:
+  level:
+    com.agent: INFO
+    org.springframework.ai: DEBUG

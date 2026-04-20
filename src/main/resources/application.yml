@@ -1,0 +1,88 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-agent
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:sk-dummy-key-not-used}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+
+# Agent配置
+agent:
+  default-model: claude
+  max-iterations: 5
+
+# MCP配置
+mcp:
+  client:
+    use-internal: true  # true: 使用内部McpServer, false: 使用外部MCP服务器
+  # 外部 MCP 工具配置
+  external:
+    enabled: false  # true: 启用外部 MCP 工具, false: 只使用内部工具
+    weather:
+      server-url: http://localhost:3000  # 外部 MCP 天气服务器地址
+
+# 三方API配置
+third-party:
+  weather:
+    api-key: ${WEATHER_API_KEY:}  # OpenWeatherMap API Key
+    enabled: false  # true: 使用真实天气API, false: 使用模拟数据
+
+# 模型配置
+model:
+  claude:
+    api-key: ${CLAUDE_API_KEY:VZA2UFS3-22UA-HZN4-E8F3-PBSR62V17B46}
+    base-url: ${CLAUDE_BASE_URL:https://yunyi.rdzhvip.com/claude}
+    model: ${CLAUDE_MODEL:claude-opus-4-20250514}
+  qwen:
+    api-key: ${QWEN_API_KEY:}
+    model: ${QWEN_MODEL:qwen-max}
+  doubao:
+    api-key: ${DOUBAO_API_KEY:}
+    model: ${DOUBAO_MODEL:doubao-pro-32k}
+
+# 日志配置
+logging:
+  level:
+    com.agent: INFO
+    org.springframework.ai: DEBUG
+
+# 向量存储配置
+vector:
+  store:
+    type: milvus  # milvus | memory
+
+# Milvus 配置
+milvus:
+  host: ${MILVUS_HOST:localhost}
+  port: ${MILVUS_PORT:19530}
+  username: ${MILVUS_USERNAME:}
+  password: ${MILVUS_PASSWORD:}
+  database: ${MILVUS_DATABASE:default}
+  collection:
+    name: knowledge_base
+    dimension: 1024  # BGE-large 维度
+  search:
+    nprobe: 10  # 搜索时探测的聚类数量，越大越精确但越慢
+    cache:
+      enabled: true  # 启用检索结果缓存
+
+# Embedding 配置
+embedding:
+  provider: http  # http | openai | python
+  http:
+    url: ${EMBEDDING_SERVICE_URL:http://localhost:8000}
+    dimension: 1024  # BGE-large-zh-v1.5
+    timeout: 30000
+  cache:
+    enabled: true  # 启用 Embedding 缓存
+
+# 重排序配置
+rerank:
+  enabled: false  # 启用重排序（需要部署 rerank 服务）
+  service:
+    url: ${RERANK_SERVICE_URL:http://localhost:8001}
+  top:
+    k: 10  # 重排序的候选数量

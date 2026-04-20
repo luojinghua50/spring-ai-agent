@@ -1,0 +1,55 @@
+# Embedding 配置示例
+
+# ============================================
+# 方案一：使用 ONNX 本地模型（推荐生产环境）
+# ============================================
+embedding:
+  provider: onnx  # 使用本地 ONNX 模型
+  onnx:
+    model-path: models/bge-small-zh/model.onnx
+    tokenizer-path: models/bge-small-zh/tokenizer.json
+    dimension: 512
+    max-length: 512
+
+# ============================================
+# 方案二：使用 OpenAI API
+# ============================================
+#embedding:
+#  provider: openai
+#  openai:
+#    api-key: ${OPENAI_API_KEY}
+#    model: text-embedding-3-small
+#    dimension: 1536
+
+# ============================================
+# 方案三：使用 Python 服务
+# ============================================
+#embedding:
+#  provider: python
+#  python:
+#    service-url: http://localhost:5000
+#    dimension: 512
+
+# ============================================
+# 知识库配置
+# ============================================
+knowledge-base:
+  vector-store-type: memory  # memory, milvus
+
+  chunking:
+    strategy: intelligent
+    chunk-size: 500
+    overlap: 50
+
+  retrieval:
+    default-top-k: 5
+    similarity-threshold: 0.7
+    enable-rerank: false
+
+# ============================================
+# Milvus 配置（如果使用）
+# ============================================
+milvus:
+  host: localhost
+  port: 19530
+  collection-name: knowledge_base

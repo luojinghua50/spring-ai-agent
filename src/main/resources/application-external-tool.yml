@@ -1,0 +1,36 @@
+# 启用外部 MCP 工具的配置
+# 使用方式: spring.profiles.active=external-mcp
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-agent
+
+# Agent配置
+agent:
+  default-model: claude
+  max-iterations: 5
+
+# MCP配置 - 启用外部工具
+mcp:
+  client:
+    use-internal: true  # 内部 McpServer 仍然启用，用于暴露内部工具
+  external:
+    enabled: true  # 启用外部 MCP 工具
+    weather:
+      server-url: http://localhost:3000  # 外部 MCP 天气服务器地址
+
+# 模型配置
+model:
+  claude:
+    api-key: ${CLAUDE_API_KEY:VZA2UFS3-22UA-HZN4-E8F3-PBSR62V17B46}
+    base-url: ${CLAUDE_BASE_URL:https://yunyi.rdzhvip.com/claude}
+    model: ${CLAUDE_MODEL:claude-opus-4-20250514}
+
+# 日志配置
+logging:
+  level:
+    com.agent: DEBUG
+    org.springframework.ai: DEBUG
